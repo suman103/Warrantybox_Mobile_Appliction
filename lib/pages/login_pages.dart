@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:warrantybox/pages/dashboard_pages.dart';
 import 'package:warrantybox/pages/signup_pages.dart';
-import 'package:warrantybox/theme/theme_data.dart';
-import 'package:warrantybox/widgets/auth_widgets.dart';
 
 class LoginPages extends StatefulWidget {
   const LoginPages({super.key});
@@ -12,18 +10,10 @@ class LoginPages extends StatefulWidget {
 }
 
 class _LoginPagesState extends State<LoginPages> {
-  final _formKey = GlobalKey<FormState>();
-  final _email = TextEditingController();
-  final _password = TextEditingController();
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
 
-  String _userName = '';
-
-  @override
-  void dispose() {
-    _email.dispose();
-    _password.dispose();
-    super.dispose();
-  }
+  String _userName = "";
 
   // Opens sign up and waits for the name to come back
   Future<void> _openSignup() async {
@@ -34,87 +24,130 @@ class _LoginPagesState extends State<LoginPages> {
 
     if (name != null && mounted) {
       setState(() => _userName = name);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Account created. Log in to continue.')),
-      );
     }
   }
 
   void _login() {
-    if (!_formKey.currentState!.validate()) return;
+    if (_email.text.trim().isEmpty || _password.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please enter email and password")),
+      );
+      return;
+    }
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => DashboardPages(userName: _userName)),
+      MaterialPageRoute(builder: (_) => const DashboardPages()),
+    );
+  }
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  // White boxes so the fields are readable on top of the image
+  InputDecoration _field(String label) {
+    return InputDecoration(
+      labelText: label,
+      filled: true,
+      fillColor: Colors.white,
+      border: const OutlineInputBorder(),
+    );
+  }
+
+  // "Login" and "Sign-up" at the top. The selected one has a white line.
+  Widget _tab(String text, bool selected, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        children: [
+          Text(
+            text,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Container(
+            width: 45,
+            height: 5,
+            decoration: BoxDecoration(
+              color: selected ? Colors.white : Colors.transparent,
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: PhotoBackground(
-        child: SafeArea(
-          // These widgets let the page scroll when the keyboard opens
-          child: LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: IntrinsicHeight(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-                    child: Form(
-                      key: _formKey,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset("assets/images/image2.jpg", fit: BoxFit.cover),
+          Container(color: Colors.black54),
+          SafeArea(
+            // These 4 widgets let the page scroll when the keyboard opens
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints:
+                      BoxConstraints(minHeight: constraints.maxHeight),
+                  child: IntrinsicHeight(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          AuthTabs(
-                            loginSelected: true,
-                            onLogin: () {},
-                            onSignup: _openSignup,
+                          // Top left
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _tab("Login", true, () {}),
+                              const SizedBox(width: 32),
+                              _tab("Sign-up", false, _openSignup),
+                            ],
                           ),
-                          const SizedBox(height: 48),
+                          const SizedBox(height: 60),
                           Text(
-                            _userName.isEmpty
-                                ? 'Welcome back.'
-                                : 'Welcome back,\n$_userName',
-                            style: AppText.display(36, color: Colors.white),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'Log in to see your warranties.',
-                            style: AppText.body(15, color: Colors.white70),
+                            "welcome back.\n$_userName",
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
 
-                          // Pushes the form to the bottom
+                          // Pushes everything below to the bottom
                           const Spacer(),
 
-                          AuthField(
-                            label: 'Email',
+                          TextField(
                             controller: _email,
-                            hint: 'you@example.com',
                             keyboardType: TextInputType.emailAddress,
-                            validator: (v) {
-                              final text = (v ?? '').trim();
-                              if (!text.contains('@') || !text.contains('.')) {
-                                return 'Enter a valid email';
-                              }
-                              return null;
-                            },
+                            decoration: _field("Email"),
                           ),
                           const SizedBox(height: 16),
-                          AuthField(
-                            label: 'Password',
+                          TextField(
                             controller: _password,
-                            isPassword: true,
-                            textInputAction: TextInputAction.done,
-                            validator: (v) => (v == null || v.isEmpty)
-                                ? 'Enter your password'
-                                : null,
+                            obscureText: true,
+                            decoration: _field("Password"),
                           ),
                           const SizedBox(height: 24),
-                          ElevatedButton(
-                            onPressed: _login,
-                            child: const Text('Login'),
+                          SizedBox(
+                            width: double.infinity,
+                            height: 50,
+                            child: ElevatedButton(
+                              onPressed: _login,
+                              child: const Text("Login"),
+                            ),
                           ),
                         ],
                       ),
@@ -124,7 +157,7 @@ class _LoginPagesState extends State<LoginPages> {
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
