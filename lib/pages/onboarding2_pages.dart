@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:warrantybox/pages/onboarding_pages.dart';
 import 'package:warrantybox/pages/onboarding3_page.dart';
+import 'package:warrantybox/pages/onboarding_pages.dart';
 
 // Screen 2
 class Onboarding2Pages extends StatelessWidget {
@@ -10,10 +10,11 @@ class Onboarding2Pages extends StatelessWidget {
   Widget build(BuildContext context) {
     return OnboardingLayout(
       index: 1,
-      title: "Never Miss an Expiry",
-      desc: "Get reminders before your warranty ends.",
-      image: "assets/images/image2.jpg",
-      buttonText: "Next",
+      icon: Icons.notifications_active_outlined,
+      title: 'Never miss an expiry',
+      desc: 'Get a reminder before a warranty ends, so you can claim in time.',
+      alignment: Alignment.center,
+      buttonText: 'Next',
       onNext: () => Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const Onboarding3Page()),
