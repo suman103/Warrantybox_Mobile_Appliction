@@ -1,14 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:warrantybox/pages/splash_pages.dart';
+import 'package:warrantybox/theme/theme_data.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class WarrantyBoxApp extends StatelessWidget {
+  const WarrantyBoxApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      title: 'Warranty Box',
       debugShowCheckedModeBanner: false,
-      home: SplashPages(),
+      theme: AppTheme.light,
+      home: const SplashPages(),
     );
   }
 }
