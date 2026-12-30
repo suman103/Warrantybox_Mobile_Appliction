@@ -5,7 +5,7 @@ class AppColors {
   static const primary = Color(0xFF2B2B2B); // dark grey
   static const accent = Color(0xFFE0C1C1); // pink button
   static const field = Color(0xFFD9D9D9); // grey input box
-  static const background = Color.fromARGB(255, 140, 87, 87);
+  static const background = Color(0xFFF7F5F5);
   static const muted = Color(0xFF757575); // light text
 }
 
