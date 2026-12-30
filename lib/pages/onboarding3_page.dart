@@ -9,12 +9,10 @@ class Onboarding3Page extends StatelessWidget {
   Widget build(BuildContext context) {
     return OnboardingLayout(
       index: 2,
-      icon: Icons.receipt_long_outlined,
-      title: 'Claim with ease',
-      desc:
-          'Find the bill and product details in seconds when something breaks.',
-      alignment: const Alignment(0.8, 0),
-      buttonText: 'Get started',
+      title: "Claim with Ease",
+      desc: "Find your bills and details instantly when you need them.",
+      image: "assets/images/image2.jpg",
+      buttonText: "Get Started",
       onNext: () => OnboardingLayout.goToLogin(context),
     );
   }
